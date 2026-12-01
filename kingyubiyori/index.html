@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="金魚との暮らしを、もっと身近に。10種類の金魚図鑑、はじめての飼育ガイド、購入の流れ、遊べる金魚すくいを紹介する金魚専門店の制作サンプルです。">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>金魚日和｜金魚と暮らす、ちいさなしあわせ。</title>
+  <link rel="icon" type="image/svg+xml" href="goldfish-icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="金魚日和 トップ"><span class="brand-mark" aria-hidden="true">❋</span><span>金魚日和<small>KINGYO BIYORI</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">メニュー <span>☰</span></button>
+    <nav id="navigation" aria-label="メインメニュー">
+      <a href="#about">金魚日和について</a><a href="#collection">金魚を知る</a><a href="#care">金魚を育てる</a><a href="#game">金魚すくい</a><a class="nav-cta" href="#purchase">お迎えのご相談 <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span></span> 暮らしに、ひとひらの彩りを。</p><h1 id="hero-title">金魚と暮らす、<br>ちいさな<span class="red">しあわせ。</span></h1><p class="hero-description">ゆらり、ひらり。眺めるだけで心がほどける。<br>はじめての一匹から、ずっと続く金魚のある暮らしへ。<br>あなたと金魚の出会いを、ここから。</p><div class="hero-actions"><a class="button primary" href="#collection">お気に入りの金魚を探す <span>→</span></a><a class="text-link" href="#care">はじめての飼い方 <span>↗</span></a></div><div class="hero-notes"><span>01 <b>知る</b></span><i></i><span>02 <b>育てる</b></span><i></i><span>03 <b>一緒に暮らす</b></span></div></div>
+      <div class="hero-art"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><span class="vertical-note">ひとつの水槽から、毎日が変わる。</span><div id="hero-fish" aria-hidden="true"></div><div class="hero-stamp">金魚のある<br><strong>暮らし</strong></div><p class="art-caption">A LITTLE LIFE, A LOT OF JOY.</p></div>
+      <a class="scroll-note" href="#about">SCROLL TO DISCOVER <span>↓</span></a>
+    </section>
+
+    <div class="announcement"><span class="announcement-label">はじめての方へ</span><p>「飼ってみたい」を、「一緒に暮らしたい」へ。育て方からお迎えまでご案内します。</p><a href="#care" aria-label="飼育ガイドを見る">→</a></div>
+
+    <section class="about section-wrap" id="about"><div><p class="eyebrow">HELLO, KINGYO.</p><h2>金魚って、<br>こんなに<span class="red">おもしろい。</span></h2></div><div class="about-copy"><p>同じ種類でも、色も、かたちも、泳ぎ方も十匹十色。<br>ごはんの時間に近づいてきたり、のんびり水草の陰で休んだり。<br>知れば知るほど、愛おしくなる存在です。</p><p>日本で育まれてきた金魚の文化を、次の世代にも。<br>むずかしい言葉より、わかりやすい楽しさを。<br>金魚日和は、あなたの「はじめて」を応援します。</p><a class="text-link" href="#game">まずは金魚すくいで、遊んでみる <span>↗</span></a></div><span class="about-decoration" aria-hidden="true">ゆらり。</span></section>
+
+    <section class="collection section-wrap" id="collection" aria-labelledby="collection-title"><div class="section-heading"><div><p class="eyebrow">FIND YOUR FAVORITE</p><h2 id="collection-title">あなたは、どの子と暮らす？</h2></div><p>色とかたちに、ひとめぼれ。<br>個性ゆたかな10種類をご紹介。</p></div><div class="collection-toolbar"><div class="filter-list" role="group" aria-label="金魚の絞り込み"><button class="filter active" data-filter="all" aria-pressed="true">すべての金魚</button><button class="filter" data-filter="beginner" aria-pressed="false">はじめてにおすすめ</button><button class="filter" data-filter="round" aria-pressed="false">まあるい体形</button><button class="filter" data-filter="elegant" aria-pressed="false">ひらひら尾びれ</button></div><p id="fish-count" aria-live="polite">全 <strong>10</strong> 種類</p></div><div class="fish-grid" id="fish-grid"></div><p class="collection-note">※ イラストは品種の特徴を表現したイメージです。色・模様・体格には個体差があります。</p></section>
+
+    <section class="care" id="care"><div class="section-wrap"><div class="section-heading"><div><p class="eyebrow">YOUR FIRST GOLDFISH</p><h2>はじめてでも、<br class="mobile-only">大丈夫。</h2></div><p>大切なのは、少しの準備と毎日の観察。<br>お迎え前に、基本の４ステップを。</p></div><div class="care-grid"><article class="care-card"><span class="step">STEP 01</span><div class="care-icon tank" aria-hidden="true">≈</div><h3>暮らす場所を整える</h3><p>水量に余裕のある水槽と、ろ過器・エアレーション・水温計・カルキ抜きを準備。成長後の大きさも考えて選びます。</p><span class="care-tip">小さな金魚鉢より、ゆとりある水槽を。</span></article><article class="care-card"><span class="step">STEP 02</span><div class="care-icon" aria-hidden="true">♧</div><h3>水をつくる</h3><p>水道水はカルキを抜いてから。ろ過器を回すだけでは環境は完成しません。水質検査と少ない飼育数で、徐々に安定させます。</p><span class="care-tip">水温の急変と、アンモニアに注意。</span></article><article class="care-card"><span class="step">STEP 03</span><div class="care-icon" aria-hidden="true">◌</div><h3>ゆっくり、お迎えする</h3><p>袋を浮かべて温度を合わせ、水質の違いにも少しずつ慣らします。移動直後は静かに休ませ、すぐに餌を与えないように。</p><span class="care-tip">手順は、購入店にも確認しましょう。</span></article><article class="care-card"><span class="step">STEP 04</span><div class="care-icon" aria-hidden="true">☀</div><h3>毎日、ようすを見る</h3><p>餌は水温・体調に合わせ、食べ残さない少量を。水質を確認しながら部分換水を行い、泳ぎや呼吸の変化を観察します。</p><span class="care-tip">水を全部替えず、ろ材も洗いすぎない。</span></article></div><details class="care-details"><summary>もう少し知りたい！ 飼育のよくある質問 <span>＋</span></summary><div class="faq"><h3>どれくらいの水槽が必要？</h3><p>品種・成長後の大きさ・匹数・ろ過能力によって変わります。小型の幼魚1匹でも30L以上を検討し、大きくなる和金やコメットにはさらに広い環境を用意します。購入前に飼育条件を相談してください。</p><h3>違う種類を一緒に飼える？</h3><p>泳ぎの速い種類と遅い種類では、餌の取り合いが起こります。体格や泳ぎ方をそろえるのが基本。出目金や水泡眼などは、目や水泡を傷つけない環境にも配慮が必要です。</p><h3>水換えはどれくらい？</h3><p>安定した水槽では週1回、全体の1/4〜1/3ほどの部分換水が目安の一つです。立ち上げ時や過密飼育時は水質が悪化しやすいため、アンモニア・亜硝酸などの検査結果に応じて調整します。新しい水はカルキを抜き、水温を合わせましょう。</p></div></details></div></section>
+
+    <section class="game-section section-wrap" id="game"><div class="game-intro"><p class="eyebrow">A LITTLE BREAK</p><span class="game-tag">スマホでも、パソコンでも。</span><h2>ちょっとひと息、<br><span class="red">金魚すくい。</span></h2><p>お祭りのわくわくを、ここで。<br>泳ぐ金魚をタッチ・クリックして<br>30秒で何匹すくえるか、挑戦しよう。</p><ol class="game-instructions"><li>「はじめる」を押してスタート</li><li>金魚をねらってタッチ・クリック</li><li>金色の金魚は、なんと3点！</li></ol><p class="small">キーボードでは Tab で金魚を選び、Enter ですくえます。</p></div><div class="game-panel"><div class="game-status"><span>のこり <strong id="time-left">30</strong> 秒</span><span>すくった数 <strong id="catch-count">0</strong> 匹</span><span>得点 <strong id="game-score">0</strong> 点</span></div><div class="pond" id="pond" role="group" aria-label="金魚すくいの水槽"><span class="water-ring water-ring-one"></span><span class="water-ring water-ring-two"></span><div id="swimming-fish"></div><div class="game-overlay" id="game-overlay"><span class="overlay-kicker">おうちで、縁日気分。</span><h3 id="game-title">金魚すくい</h3><p id="game-message">30秒間の、ちいさな真剣勝負。</p><button class="button primary" id="game-start">はじめる <span>→</span></button></div></div><div class="game-bottom"><p id="game-feedback" role="status">金魚をすくって、お気に入りを見つけよう。</p><button id="game-reset" class="text-link" disabled>やりなおす ↻</button></div><div id="game-result" class="game-result" hidden><a class="text-link" href="#collection">本物の金魚も、見てみよう <span>→</span></a><button class="text-link" id="share-result">結果をコピー ↗</button></div></div></section>
+
+    <section class="purchase" id="purchase"><div class="section-wrap"><div class="section-heading"><div><p class="eyebrow">WELCOME A NEW FRIEND</p><h2>お迎えまで、<br class="mobile-only">いっしょに。</h2></div><p>「気になる」から始めて大丈夫。<br>あなたの暮らしに合う一匹を見つけましょう。</p></div><div class="purchase-steps"><article><span>01</span><h3>気になる金魚を見つける</h3><p>図鑑から好きな品種を選びます。<br>迷ったら、飼育環境から考えてみましょう。</p></article><article><span>02</span><h3>飼育環境・在庫を相談する</h3><p>水槽サイズや飼育経験を伝えて相談。<br>個体の状態・価格・受取方法を確認します。</p></article><article><span>03</span><h3>準備ができたら、お迎え</h3><p>水槽と水質を整えてからお迎え。<br>その後の育て方も、一つずつ確認しましょう。</p></article></div><div class="consultation"><div><p class="eyebrow">LET'S TALK</p><h3>あなたの「飼ってみたい」を<br>聞かせてください。</h3><p>品種や飼育の疑問を整理できる、相談メモです。</p><p class="demo-note">制作サンプル：相談内容の確認まで体験できます。</p></div><form id="consultation-form"><label for="interest">気になる金魚</label><select id="interest" name="interest"><option value="まだ決まっていない">まだ決まっていない・相談したい</option></select><label for="experience">金魚を飼ったことは？</label><select id="experience" name="experience"><option>はじめて</option><option>以前、飼っていた</option><option>いまも飼っている</option></select><label for="question">相談したいこと <span>（必須・300文字まで）</span></label><textarea id="question" name="question" rows="3" maxlength="300" required placeholder="例：初めてです。30Lの水槽で和金を1匹飼いたいのですが、何を準備すればいいですか？"></textarea><button class="button primary" type="submit">相談メモを確認する <span>→</span></button><p class="small">入力内容は送信・保存されません。</p></form></div></div></section>
+
+    <section class="future section-wrap"><p class="eyebrow">KEEP THE CULTURE SWIMMING</p><h2>この美しさを、<br>次の世代へ。</h2><p>知ること。育てること。好きだと誰かに話すこと。<br>小さなきっかけが、金魚文化のこれからにつながる。<br>あなたの一匹との出会いが、そのはじまりです。</p><a class="text-link" href="#collection">金魚の世界を、もう一度のぞく <span>↗</span></a></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">❋</span><span>金魚日和<small>KINGYO BIYORI</small></span></a><p>金魚と暮らす、ちいさなしあわせ。</p><div><a href="#care">飼育ガイド</a><a href="#purchase">お迎えのご相談</a><a href="#home">ページの先頭へ ↑</a></div><small>© 2026 KINGYO BIYORI · 卒業制作 / 架空の金魚専門店</small></footer>
+  <!-- 少しスクロールすると、右下に金魚のトップへ戻るボタンが現れます。 -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="ページトップに戻る" title="ページトップに戻る" hidden>
+    <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+    <img src="goldfish-icon.svg" alt="" width="52" height="52">
+    <span class="back-to-top-label">トップへ</span>
+  </button>
+  <dialog id="fish-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="閉じる">×</button><div id="dialog-content"></div></dialog>
+  <dialog id="memo-dialog" aria-labelledby="memo-title"><button class="dialog-close" aria-label="閉じる">×</button><p class="eyebrow">YOUR CONSULTATION NOTE</p><h2 id="memo-title">お迎えの相談メモ</h2><div id="memo-content"></div><p class="demo-note">このページは制作サンプルです。店舗への送信や購入予約は行われません。</p><button class="button primary" id="copy-memo">メモをコピーする <span>↗</span></button><p id="copy-status" role="status"></p></dialog>
+</body>
+</html>

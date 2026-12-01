@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- ============================================
+  ポートフォリオ index.html
+  ▼ 編集で触るのは【 】の4か所だけ（Ctrl+F で「【」を検索）
+  ▼ 各タグ・クラスの上に、何をしているかのコメントを書いてあります
+  ▼ 書き換えに迷ったら、手元の「デザインガイド」を見てください
+============================================= -->
+<meta charset="UTF-8">
+<!-- スマートフォン対応の必須設定。消さないでください -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ★編集箇所1：タイトルの【お名前】→ 自分の名前に（ブラウザのタブに表示されます） -->
+<title>【お名前】 | ポートフォリオ</title>
+<!-- 検索結果に出る説明文。変えたいときだけ編集 -->
+<meta name="description" content="職業訓練で制作したWebサイト「金魚日和」を紹介するポートフォリオです。">
+<!-- タブのアイコン。kingyubiyoriフォルダの金魚アイコンを使っています -->
+<link rel="icon" type="image/svg+xml" href="kingyubiyori/goldfish-icon.svg">
+<style>
+  /* ============ 色の設定（デザインを変えたいときはここだけ） ============ */
+  :root{
+    --cream:#f8f6ef;   /* 生成り：ページ全体の背景 */
+    --ink:#294447;     /* 青墨：基本の文字色と枠線 */
+    --red:#cf4836;     /* 朱：強調・ボタン・リンク */
+    --sage:#809a83;    /* 青緑：補助的な小さい文字 */
+    --line:#d8ded1;    /* 薄緑：仕切り線・カードの枠 */
+    --paper:#fffefa;   /* 紙白：カードの背景 */
+  }
+
+  /* ブラウザ標準の余白を一度リセット */
+  *{margin:0;padding:0;box-sizing:border-box}
+  /* ページ内リンク（#work など）へスルッと移動する設定 */
+  html{scroll-behavior:smooth}
+  /* 「動きを減らす」設定のユーザーにはスクロール演出を無効化 */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* ============ ページ全体の基本 ============ */
+  /* 文字の種類・サイズ・行間。全体の土台です */
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+    background:var(--cream);color:var(--ink);
+    line-height:2;font-size:16px;
+  }
+  /* .wrap＝中身を画面中央の幅960pxに収める器（各セクションで使い回し） */
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  /* 各セクションの上下余白 */
+  section{padding:72px 0}
+  /* .eyebrow＝見出しの上に添える朱色の小さい英字ラベル（WORK など） */
+  .eyebrow{
+    font-size:.75rem;letter-spacing:.22em;color:var(--red);
+    font-weight:700;display:block;margin-bottom:8px;
+  }
+  /* セクション見出し h2 の共通スタイル */
+  h2{font-size:1.75rem;line-height:1.5;font-weight:700;margin-bottom:32px}
+  /* リンクは朱色。キーボード操作のときは太い枠で場所が分かるように */
+  a{color:var(--red)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+  /* .fill＝文字の下半分に蛍光ペン風の色を敷く強調。1画面に1語が目安 */
+  .fill{
+    background:linear-gradient(transparent 60%,#f5d8b0 60%);
+    font-weight:700;
+  }
+
+  /* ============ ヘッダー（ページ上部の固定バー） ============ */
+  /* 上に張り付き（sticky）、下に濃い線を引く */
+  header{
+    border-bottom:2px solid var(--ink);
+    background:var(--cream);position:sticky;top:0;z-index:10;
+  }
+  /* .header-inner＝左にサイト名、右にメニューを並べる箱 */
+  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:8px}
+  /* .site-name＝左上のサイト名。中の .mark は ❋ 印 */
+  .site-name{font-weight:700;font-size:1rem;display:flex;align-items:center;gap:8px}
+  .site-name .mark{color:var(--red);font-size:1.1rem}
+  /* nav＝右上のメニュー。クリックでページ内を移動 */
+  nav{display:flex;gap:20px;flex-wrap:wrap}
+  nav a{font-size:.82rem;color:var(--ink);text-decoration:none;letter-spacing:.08em}
+  nav a:hover{color:var(--red)}
+
+  /* ============ ファーストビュー（Hero：最初の画面） ============ */
+  .hero{padding:88px 0 80px;position:relative;overflow:hidden}
+  /* .role＝「PORTFOLIO — 訓練 修了制作」の小さいラベル */
+  .hero .role{font-size:.8rem;letter-spacing:.18em;color:var(--sage);margin-bottom:16px;font-weight:700}
+  /* Heroの大見出し。画面幅に合わせて文字サイズが変わる（clamp） */
+  .hero h1{font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.6;margin-bottom:22px}
+  /* .lead＝Heroの紹介文 */
+  .hero .lead{max-width:600px;color:#4c6265;margin-bottom:30px}
+  /* .meta＝Hero下部の3つの丸バッジ（HTML/CSS/JS など） */
+  .hero .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem}
+  .hero .meta span{border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:5px 14px}
+  /* .hero-fish＝右側に浮かぶ金魚アイコン（装飾。クリックされない） */
+  .hero-fish{position:absolute;right:-30px;top:40px;width:170px;opacity:.9;pointer-events:none}
+  @media (max-width:720px){.hero-fish{width:110px;right:-18px;top:16px}}
+
+  /* ============ WORK：制作物カード ============ */
+  /* .work-card＝制作物1件分の大きなカード（濃い枠が主役の印） */
+  .work-card{
+    background:var(--paper);border:2px solid var(--ink);border-radius:16px;
+    overflow:hidden;
+  }
+  /* .work-visual＝カード上部の画像エリア。PCとスマホのプレビュー2枚を並べる */
+  .work-visual{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 22px 0;background:#eef0e6;align-items:start}
+  .work-visual .shot-desktop{grid-column:1/-1}
+  .work-visual img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+  .work-visual .shot-mobile{justify-self:center;max-width:300px}
+  /* スマホ幅では画像を1列に */
+  @media (max-width:720px){
+    .work-visual{grid-template-columns:1fr}
+    .work-visual .shot-mobile{max-width:260px;margin:0 auto}
+  }
+  /* .work-body＝カード下半分の説明エリア */
+  .work-body{padding:32px 34px 38px}
+  .work-body h3{font-size:1.35rem;margin-bottom:6px}
+  /* .subtitle＝見出し下の青緑の英字サブタイトル */
+  .work-body .subtitle{font-size:.85rem;color:var(--sage);letter-spacing:.1em;margin-bottom:16px;font-weight:700}
+  .work-body>p{color:#4c6265;margin-bottom:20px}
+  /* .feature＝特徴を並べるリスト。左が朱色ラベル、右が説明 */
+  .feature{list-style:none;border-top:1px dashed var(--line)}
+  .feature li{display:flex;gap:14px;padding:13px 2px;border-bottom:1px dashed var(--line);font-size:.94rem}
+  .feature .f-label{
+    flex:0 0 128px;font-size:.75rem;font-weight:700;color:var(--red);
+    letter-spacing:.08em;padding-top:4px;
+  }
+  /* .tags＝使った技術を並べる小さい丸ラベル */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tags span{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:3px 12px;font-size:.75rem}
+  /* .work-actions＝「サイトを見る」ボタンと注意書きの行 */
+  .work-actions{margin-top:26px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  /* .button＝朱色の丸ボタン。載せると少し浮き上がる */
+  .button{
+    display:inline-block;background:var(--red);color:#fff;text-decoration:none;
+    font-weight:700;border-radius:999px;padding:13px 32px;font-size:.95rem;
+    transition:transform .2s ease;
+  }
+  .button:hover{transform:translateY(-2px)}
+  /* .text-link＝下線つきの朱色テキストリンク */
+  .text-link{font-size:.9rem;font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+
+  /* ============ SKILLS：スキル3枚カード ============ */
+  /* .skills＝3枚を横に並べる（スマホでは1列） */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  /* .skill＝スキル1枚分のカード */
+  .skill{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:22px 22px 26px;overflow:visible;height:auto}
+  .skill h3{font-size:1rem;margin-bottom:6px}
+  .skill p{font-size:.85rem;color:#4c6265;line-height:1.9;display:block;visibility:visible}
+  @media (max-width:720px){.skills{grid-template-columns:1fr}}
+
+  /* ============ CONTACT：連絡先 ============ */
+  /* .contact-inner＝青墨色の大きな箱。白文字にするため個別に色指定 */
+  .contact-inner{
+    background:var(--ink);color:#f2f4ef;border-radius:16px;
+    padding:52px 44px;text-align:center;
+  }
+  .contact-inner .eyebrow{color:#f0c060}
+  .contact-inner h2{color:#fff;margin-bottom:12px}
+  .contact-inner p{color:#b9c6c2;font-size:.92rem;margin-bottom:28px}
+  /* .contact-btn＝メールボタン（朱色の丸） */
+  .contact-btn{
+    display:inline-block;background:var(--red);color:#fff;font-weight:700;
+    text-decoration:none;border-radius:999px;padding:14px 40px;
+    transition:transform .2s ease;
+  }
+  .contact-btn:hover{transform:translateY(-2px)}
+
+  /* フッター（ページ最下部） */
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-size:.78rem;color:var(--sage)}
+</style>
+</head>
+<body>
+
+<!-- ============ ヘッダー ============ -->
+<header>
+  <div class="wrap header-inner">
+    <!-- ★編集箇所2：左上の見出しの【お名前】→ 自分の名前に -->
+    <div class="site-name"><span class="mark">❋</span>【お名前】のポートフォリオ</div>
+    <!-- ページ内メニュー。#work などは下の各セクションの id に対応 -->
+    <nav aria-label="ページ内リンク">
+      <a href="#work">作品</a>
+      <a href="#skills">スキル</a>
+      <a href="#contact">連絡先</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Hero（最初の画面） ============ -->
+  <section class="hero">
+    <!-- 装飾の金魚アイコン。alt=""は「目には見えるが説明は不要」の意味 -->
+    <img class="hero-fish" src="kingyubiyori/goldfish-icon.svg" alt="">
+    <div class="wrap">
+      <p class="role">PORTFOLIO — Web制作職業訓練 修了制作</p>
+      <!-- 一番のキャッチコピー。変えるときは【 】ではないので自由に編集OK -->
+      <h1>HTML・CSS・JavaScriptだけで<br>動くWebサイトを<span class="fill">1から作りました</span>。</h1>
+      <p class="lead">
+        職業訓練でWeb制作を学び、架空の金魚専門店「金魚日和」のサイトを修了制作として完成させました。
+        このページは、その制作物と身につけたスキルをまとめたポートフォリオです。
+      </p>
+      <!-- アピールポイントの3バッジ。項目は追加・変更OK -->
+      <div class="meta">
+        <span>🖥 HTML / CSS / JavaScript</span>
+        <span>🐟 修了制作：金魚日和</span>
+        <span>📱 レスポンシブ対応</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK（id="work"＝メニューの「作品」の飛び先） ============ -->
+  <section id="work">
+    <div class="wrap">
+      <span class="eyebrow">WORK</span>
+      <h2>修了制作：金魚専門店のWebサイト</h2>
+      <!-- 制作物1件分のカード。作品を増やしたいときは .work-card の塊をコピー -->
+      <div class="work-card">
+        <!-- PC・スマホのプレビュー画像（kingyubiyoriフォルダから読み込み） -->
+        <div class="work-visual">
+          <img src="kingyubiyori/preview-desktop.png" class="shot-desktop" alt="金魚日和のパソコン表示のプレビュー">
+          <img class="shot-mobile" src="kingyubiyori/preview-mobile.png" alt="金魚日和のスマートフォン表示のプレビュー">
+        </div>
+        <div class="work-body">
+          <h3>金魚日和 ｜ 金魚と暮らす、ちいさなしあわせ。</h3>
+          <p class="subtitle">KINGYO BIYORI — 架空の金魚専門店の紹介サイト</p>
+          <p>
+            飼育初心者が「遊ぶ → 金魚を知る → 育て方を知る → 相談する」と自然に進められるよう導線を設計した、
+            全1ページの縦長サイトです。外部のライブラリや画像を一切使わず、HTML・CSS・JavaScriptだけ、
+            イラストも自作のSVGで構成しています。
+          </p>
+          <!-- 特徴リスト。1行＝.f-label（朱色ラベル）＋説明のセット -->
+          <ul class="feature">
+            <li><span class="f-label">金魚図鑑</span><span>10品種のデータをJavaScriptで表示。ボタンで「はじめてにおすすめ」など4条件に絞り込み、詳細はモーダルで確認できます。</span></li>
+            <li><span class="f-label">飼育ガイド</span><span>はじめての飼育を4ステップで解説。よくある質問は開閉式にして、読みたい人だけが読めます。</span></li>
+            <li><span class="f-label">金魚すくいゲーム</span><span>30秒間で泳ぐ金魚をすくうミニゲーム。タッチ・クリック・キーボード操作に対応し、金色の金魚は3点。</span></li>
+            <li><span class="f-label">相談メモ</span><span>品種の選択をフォームに引き継ぎ、入力内容を相談メモとして確認・コピーできる体験を実装。</span></li>
+            <li><span class="f-label">使いやすさ</span><span>スマホ対応メニュー、キーボードのフォーカス表示、Escでのモーダル閉じ、動きを減らす設定への対応。</span></li>
+          </ul>
+          <!-- 使用技術のタグ -->
+          <div class="tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>自作SVGイラスト</span><span>レスポンシブ設計</span><span>アクセシビリティ</span>
+          </div>
+          <div class="work-actions">
+            <!-- 卒業制作サイト（kingyubiyori/index.html）へのリンク -->
+            <a class="button" href="kingyubiyori/index.html">サイトを見る →</a>
+            <span style="font-size:.8rem;color:var(--sage)">※ 架空の店舗です。購入・送信は行われません。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS（id="skills"＝メニューの「スキル」の飛び先） ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <span class="eyebrow">SKILLS</span>
+      <h2>訓練で身につけたこと</h2>
+      <!-- スキル3枚。増やす場合は .skill の塊をコピー（3列→4列はデザインガイド参照） -->
+      <div class="skills">
+        <div class="skill">
+          <h3>HTML / CSS</h3>
+          <p>意味を考えてタグを選ぶマークアップ、画面幅に合わせたレスポンシブ配置、装飾まわりの設計。</p>
+        </div>
+        <div class="skill">
+          <h3>JavaScript</h3>
+          <p>データをもとにした画面の組み立て、絞り込み・モーダル・ゲームの実装、入力チェックとコピー機能。</p>
+        </div>
+        <div class="skill">
+          <h3>使いやすさへの配慮</h3>
+          <p>キーボード操作、フォーカス表示、Escでの閉じる、動きを減らす設定への対応など、見た目以外の品質。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT（id="contact"＝メニューの「連絡先」の飛び先） ============ -->
+  <section id="contact">
+    <div class="wrap contact-inner">
+      <span class="eyebrow">CONTACT</span>
+      <h2>お気軽にご連絡ください</h2>
+      <p>作品についてのお問い合わせ・面談のご連絡は、メールでお願いします。</p>
+      <!-- ★編集箇所3：mailto: の【メールアドレス】→ 自分のメールに。ボタンを押すとメールソフトが開きます -->
+      <a class="contact-btn" href="mailto:【メールアドレス】">メールを送る</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ フッター ============ -->
+<footer>
+  <!-- ★編集箇所4：最下部の【お名前】→ 自分の名前に -->
+  <div class="wrap">© 2026 【お名前】 — Portfolio / 修了制作「金魚日和」</div>
+</footer>
+
+</body>
+</html>
